@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-11-premarket",
+    "file": "2026-12-11-premarket.html",
+    "regime": "美股盘前",
+    "summary": "纳指期货+0.18% / 原油大跌4.3% / MU+2.44%、META+1.67%、AVGO拉回25.45 / BTC触及接针区"
+  },
+  {
     "date": "2026-12-11",
     "file": "2026-12-11.html",
     "regime": "高波动避险",
