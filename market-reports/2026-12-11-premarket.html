@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美股盘前实时行情与开盘计划 | 2026-12-11 21:00 CST</title>
+  <meta name="description" content="2026年12月11日北京时间21:00美股盘前实时期货、科技/芯片异动、加密货币联动与开盘可执行交易计划" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --error: #dc2626;
+      --warning: #d97706;
+      --link: #2563eb;
+      --chart-1: #2563eb;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+    }
+    html.dark {
+      --background: #0b0f19;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --link: #60a5fa;
+      --chart-1: #60a5fa;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Top Utility Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-[var(--foreground)]">AI 智能股票与加密分析师</span>
+        <span>·</span>
+        <label for="archiveSelect" class="sr-only">切换历史日期</label>
+        <select id="archiveSelect" class="px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-mono text-xs focus:outline-none">
+          <option value="2026-12-11-premarket.html" selected>2026-12-11 美股盘前（最新）</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyLinkBtn" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 transition">复制分享链接</button>
+        <button id="themeToggleBtn" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-80 transition">切换浅色/深色</button>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">美股盘前专报 · 21:00 CST</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Yahoo Finance 实时直连</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--warning)] text-[var(--warning)]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>暴跌后分化修复 · VIX 25.81
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">美股盘前实时行情与开盘交易计划 · 2026-12-11</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">实时数据快照：2026年12月11日（周五）北京时间 21:00（美东 08:00 AM）· 含盘前报价、MA5/MA20/MA60 与 RSI(14)</p>
+        </div>
+
+        <!-- Position Sizing Quick Calculator -->
+        <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 flex flex-wrap items-center gap-3 text-xs">
+          <div class="flex flex-col gap-1">
+            <label for="capitalInput" class="text-[var(--muted-foreground)]">参考本金 (USD)</label>
+            <input id="capitalInput" type="number" min="500" step="1000" value="20000"
+              class="w-28 px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-mono tabular-nums focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="riskPctInput" class="text-[var(--muted-foreground)]">单笔最大止损</label>
+            <select id="riskPctInput"
+              class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-mono tabular-nums focus:outline-none focus:border-[var(--primary)]">
+              <option value="0.5">0.5% (保守)</option>
+              <option value="1" selected>1.0% (标准)</option>
+              <option value="2">2.0% (积极)</option>
+              <option value="3">3.0% (激进)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1 pl-2 border-l border-[var(--border)]">
+            <span class="text-[var(--muted-foreground)]">单笔风控额</span>
+            <span id="riskAmountDisplay" class="font-mono tabular-nums font-semibold text-[var(--warning)]">$200</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Futures & Macro Strip -->
+    <section aria-label="美股期货与核心指标">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>标普期货</span><span class="font-mono">ES=F</span>
+          </div>
+          <div class="text-base font-bold font-mono tabular-nums mt-1">7,054.25</div>
+          <div class="text-xs font-mono tabular-nums text-[var(--success)] mt-0.5">+0.02% · 平盘企稳</div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>纳指期货</span><span class="font-mono">NQ=F</span>
+          </div>
+          <div class="text-base font-bold font-mono tabular-nums mt-1">26,062.75</div>
+          <div class="text-xs font-mono tabular-nums text-[var(--success)] mt-0.5">+0.18% · 芯片领弹</div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>恐慌指数</span><span class="font-mono">VIX</span>
+          </div>
+          <div class="text-base font-bold font-mono tabular-nums mt-1 text-[var(--warning)]">25.81</div>
+          <div class="text-xs font-mono tabular-nums text-[var(--success)] mt-0.5">-1.60% · 高位回落</div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>原油 ETF</span><span class="font-mono">USO</span>
+          </div>
+          <div class="text-base font-bold font-mono tabular-nums mt-1">$130.46</div>
+          <div class="text-xs font-mono tabular-nums text-[var(--error)] mt-0.5">-4.30% · 通胀缓和</div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>比特币</span><span class="font-mono">BTC</span>
+          </div>
+          <div class="text-base font-bold font-mono tabular-nums mt-1">$46,675</div>
+          <div class="text-xs font-mono tabular-nums text-[var(--error)] mt-0.5">-0.43% · RSI 27.8</div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>以太坊</span><span class="font-mono">ETH</span>
+          </div>
+          <div class="text-base font-bold font-mono tabular-nums mt-1">$1,449.77</div>
+          <div class="text-xs font-mono tabular-nums text-[var(--success)] mt-0.5">+0.12% · 率先翻红</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premarket Brief & Morning Watchlist Tracking -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold">今晚美股盘前核心主线</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">10Y美债 4.93% (-0.16%) · 无重磅宏观数据</span>
+        </div>
+        <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+          昨日美股暴跌 3% 后，今晚盘前期指止跌企稳（NQ `+0.18%`），<strong class="text-[var(--foreground)]">原油盘前大跌 4.3%（USO $130.46）</strong>显著缓解了昨日 CPI 3.7% 引发的通胀焦虑。盘前结构明显分化：<strong class="text-[var(--success)]">存储芯片（MU +2.44%、WDC +0.85%）与强势科技（META +1.67%、AVGO +0.86%）率先领涨</strong>；而 GOOGL（-1.73%）、MSFT（-0.58%，跌破20日低点）仍偏弱。
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">早报跟踪 · AVGO</div>
+            <div class="font-semibold text-[var(--success)] mt-0.5">夜盘 $316 → 盘前拉回 $325.45</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">早报跟踪 · META</div>
+            <div class="font-semibold text-[var(--success)] mt-0.5">盘前领涨 +1.67% 至 $660.17</div>
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">早报跟踪 · BTC</div>
+            <div class="font-semibold text-[var(--warning)] mt-0.5">$46,675 已触及第一批接针区</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Tracker -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between space-y-2">
+        <div>
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">持仓盘前风控区</h2>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">待导入</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-2 leading-relaxed">
+            当前暂无已建档持仓。发一张你的持仓或平仓截图到对话里，之后每天 10:00 早报与 21:00 美股盘前都会自动计算你的浮盈亏与止盈止损预警。
+          </p>
+        </div>
+        <div class="text-xs text-[var(--warning)] font-medium pt-1">
+          避坑提示：GOOGL (-1.73%) / MSFT (跌破20日低点) 盘前偏弱，暂不接飞刀
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap" role="tablist">
+          <button data-tab="all" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">全部计划 (6)</button>
+          <button data-tab="us" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">美股开盘 US (4)</button>
+          <button data-tab="crypto" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">加密美盘联动 (2)</button>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">
+          共 <span id="visibleCount" class="font-mono font-semibold text-[var(--foreground)]">6</span> 个今晚可执行计划 · 开盘前 15 分钟观察 VWAP 企稳
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Footer Disclaimer -->
+    <footer class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <span>风险提示：本报告基于 Yahoo Finance 实时盘前行情与技术指标自动生成，仅供交易研究与复盘参考，不构成任何投资建议。VIX 高于 25 时务必轻仓严守止损。</span>
+      <span class="font-mono shrink-0">Next Auto Run: 明日 10:00 CST</span>
+    </footer>
+  </div>
+
+  <script>
+    const CURRENT_FILE = '2026-12-11-premarket.html';
+
+    const setups = [
+      {
+        market: 'us', marketLabel: '美股盘前', symbol: 'META', name: 'Meta Platforms',
+        currency: '$', price: 660.17, changePct: '盘前 +1.67% (昨收 $649.34)', isUp: true,
+        direction: '做多 · 盘前最强龙头突破', conviction: 5,
+        technicals: 'MA5 $647.5 · MA20 $625.2 · MA60 $667.4 · RSI 62.9',
+        entryLow: 652.00, entryHigh: 661.00, sl: 636.00, tp1: 685.00, tp2: 710.00,
+        rr: '1 : 2.5', sizeNote: '建议仓位 12-15%',
+        catalyst: '七巨头昨日最抗跌，今晚盘前放量领涨 +1.67% 逼近 60 日线',
+        rationale: '相对强度（RS）全场第一：昨日大盘暴跌 3% 仅微跌 0.28%，今晚盘前直接拉回 $660 上方，稳居 MA5/MA20 之上。一旦开盘突破 MA60 ($667.4)，上方空间将打开至 20 日高点 $673.4 以上。',
+        trigger: '开盘前 15 分钟回踩 $652–$658 守住 VWAP 介入，或放量突破 $662 顺势跟进；跌破 $636 止损。'
+      },
+      {
+        market: 'us', marketLabel: '美股盘前', symbol: 'AVGO', name: 'Broadcom 博通',
+        currency: '$', price: 325.45, changePct: '盘前 +0.86% (昨收 $322.66)', isUp: true,
+        direction: '做多 · 回踩 MA20 附近接多', conviction: 4,
+        technicals: 'MA5 $315.7 · MA20 $327.4 · MA60 $337.8 · RSI 42.3',
+        entryLow: 319.00, entryHigh: 326.00, sl: 309.00, tp1: 345.00, tp2: 365.00,
+        rr: '1 : 2.6', sizeNote: '建议仓位 10-12%',
+        catalyst: '夜盘一度回踩 $316 后被迅速买起，盘前重返 $325.45 逼近 20 日均线',
+        rationale: '财报与 2027 AI 营收指引强劲，夜盘低流动性打出的 $316 黄金坑已获机构盘前承接，现价重回 MA5 ($315.7) 上方近 10 美元。站稳 MA20 ($327.4) 后有望回测昨日高点 $345.7。',
+        trigger: '开盘回踩 $320–$324 企稳分批低吸，或放量站上 $327.5 右侧加仓；跌破 $309 止损。'
+      },
+      {
+        market: 'us', marketLabel: '美股盘前', symbol: 'MU', name: 'Micron 美光科技',
+        currency: '$', price: 727.06, changePct: '盘前 +2.44% (昨收 $709.77)', isUp: true,
+        direction: '做多 · 存储芯片盘前领涨', conviction: 4,
+        technicals: '昨收 $709.77 · 存储链 WDC +0.85% / STX +0.61% 同步反弹',
+        entryLow: 716.00, entryHigh: 728.00, sl: 698.00, tp1: 760.00, tp2: 795.00,
+        rr: '1 : 2.4', sizeNote: '建议仓位 8-10%',
+        catalyst: '今晚盘前存储板块集体修复，美光涨幅 +2.44% 领跑芯片链',
+        rationale: '油价大跌缓和利率压制后，资金第一时间回流高弹性存储芯片。MU 盘前领涨板块，具备明显的短线动量优势；但切忌开盘直接追高，耐心等前 15 分钟回踩承接。',
+        trigger: '开盘回踩 $718–$725 守住开盘 VWAP 介入；放量跌破 $698 止损。'
+      },
+      {
+        market: 'us', marketLabel: '美股盘前', symbol: 'NVDA', name: 'NVIDIA 英伟达',
+        currency: '$', price: 125.67, changePct: '盘前 +0.08% (昨收 $125.57)', isUp: true,
+        direction: '观察 / 52周低点支撑博弈', conviction: 3,
+        technicals: '20日/52周低点 $124.50 · MA5 $131.6 · RSI 41.5',
+        entryLow: 124.50, entryHigh: 126.50, sl: 120.50, tp1: 133.50, tp2: 142.00,
+        rr: '1 : 2.5', sizeNote: '轻仓试错 5-8%',
+        catalyst: '10-Q 出口管制风险利空释放后，盘前在 52 周低点 $124.50 上方勉强企稳',
+        rationale: '盘前弹性显著弱于 AVGO 和 MU，仍处于 52 周低点悬崖边。只适合作为高盈亏比小仓位试错单，必须看到开盘放量守住 $124.50 才动手。',
+        trigger: '开盘测试 $124.50 不破且 15m 收阳再轻仓试错；直接放量跌穿 $124 放弃。'
+      },
+      {
+        market: 'crypto', marketLabel: '加密美盘联动', symbol: 'BTC', name: 'Bitcoin 比特币',
+        currency: '$', price: 46675, changePct: '24h -0.43% · RSI 27.8 超卖', isUp: false,
+        direction: '做多 · 已入接针区，分批低吸', conviction: 4,
+        technicals: 'MA5 $47,734 · MA20 $54,319 · 20日低点 $40,864 · RSI 27.8',
+        entryLow: 45200, entryHigh: 46800, sl: 43600, tp1: 50500, tp2: 54000,
+        rr: '1 : 2.2', sizeNote: '现货/≤2x 8-12%',
+        catalyst: '日线 RSI(14) 跌至 27.8 深度超卖，已触及早报预设 $45.2k–$46.8k 接针区间',
+        rationale: '随着美股纳指期货翻红、油价回落，加密与科技股的高 Beta 联动有望在美盘开盘后带来技术性反抽。建议分 2 批执行，不一次性打满。',
+        trigger: '现价 $46,600 附近可先建半仓，剩余挂 $45,500；跌破 $43,600 严格止损。'
+      },
+      {
+        market: 'crypto', marketLabel: '加密美盘联动', symbol: 'ETH', name: 'Ethereum 以太坊',
+        currency: '$', price: 1449.77, changePct: '24h +0.12% · 率先翻红', isUp: true,
+        direction: '做多 · 抗跌补涨波段', conviction: 3,
+        technicals: 'MA5 $1,455.7 · MA20 $1,573.9 · RSI 33.5',
+        entryLow: 1405, entryHigh: 1450, sl: 1345, tp1: 1570, tp2: 1680,
+        rr: '1 : 2.3', sizeNote: '现货/≤2x 8%',
+        catalyst: '美盘前在主流币中率先翻红 (+0.12%)，逼近 5 日均线 $1,456',
+        rationale: '连续两个时段强于 BTC 与 SOL（SOL -1.16%），抛压衰竭信号明显。若美盘开盘后纳指企稳带动 BTC 反抽，ETH 突破 MA5 ($1,456) 后的修复弹性值得跟踪。',
+        trigger: '$1,410–$1,450 区间分批介入，有效跌破 $1,345 止损。'
+      }
+    ];
+
+    let activeTab = 'all';
+
+    function fmtPrice(val, currency) {
+      if (val >= 1000) return currency + val.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      return currency + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderStars(n) {
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+
+    function renderCards() {
+      const capital = Math.max(100, parseFloat(document.getElementById('capitalInput').value) || 20000);
+      const riskPct = parseFloat(document.getElementById('riskPctInput').value) || 1;
+      const riskUsd = capital * (riskPct / 100);
+      document.getElementById('riskAmountDisplay').textContent = '$' + Math.round(riskUsd).toLocaleString('en-US');
+
+      const filtered = activeTab === 'all' ? setups : setups.filter(s => s.market === activeTab);
+      document.getElementById('visibleCount').textContent = filtered.length;
+
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = filtered.map(item => {
+        const entryMid = (item.entryLow + item.entryHigh) / 2;
+        const riskPerUnit = Math.max(0.01, entryMid - item.sl);
+        const suggestedQty = riskUsd / riskPerUnit;
+        const notionalUsd = suggestedQty * entryMid;
+        const allocPct = Math.min(100, (notionalUsd / capital) * 100);
+
+        const qtyDisplay = item.market === 'crypto'
+          ? (suggestedQty < 1 ? suggestedQty.toFixed(4) : suggestedQty.toFixed(2)) + ' ' + item.symbol
+          : Math.floor(suggestedQty).toLocaleString('en-US') + ' 股';
+
+        const minP = item.sl * 0.985;
+        const maxP = item.tp2 * 1.015;
+        const span = maxP - minP;
+        const pct = v => Math.max(0, Math.min(100, ((v - minP) / span) * 100));
+
+        const slPos = pct(item.sl);
+        const eLowPos = pct(item.entryLow);
+        const eHighPos = pct(item.entryHigh);
+        const curPos = pct(item.price);
+        const tp1Pos = pct(item.tp1);
+        const tp2Pos = pct(item.tp2);
+
+        const tp1Pct = (((item.tp1 - entryMid) / entryMid) * 100).toFixed(1);
+        const tp2Pct = (((item.tp2 - entryMid) / entryMid) * 100).toFixed(1);
+        const slPct = (((item.sl - entryMid) / entryMid) * 100).toFixed(1);
+
+        const changeColor = item.isUp ? 'text-[var(--success)]' : 'text-[var(--error)]';
+        const marketBadgeStyle = item.market === 'us'
+          ? 'border-[var(--chart-1)] text-[var(--chart-1)]'
+          : 'border-[var(--chart-4)] text-[var(--chart-4)]';
+
+        return `
+          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-1.5 py-0.5 rounded text-xs font-medium border ${marketBadgeStyle}">${item.marketLabel}</span>
+                    <span class="font-bold text-base font-mono">${item.symbol}</span>
+                    <span class="text-xs text-[var(--muted-foreground)] truncate">${item.name}</span>
+                  </div>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="text-xs font-medium text-[var(--primary)]">${item.direction}</span>
+                    <span class="text-xs text-[var(--warning)] tracking-tight">${renderStars(item.conviction)}</span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-base font-bold font-mono tabular-nums">${fmtPrice(item.price, item.currency)}</div>
+                  <div class="text-xs font-mono tabular-nums ${changeColor}">${item.changePct}</div>
+                </div>
+              </div>
+
+              <div class="text-xs font-mono text-[var(--muted-foreground)] bg-[var(--background)] px-2.5 py-1.5 rounded border border-[var(--border)]">
+                ${item.technicals}
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-xs bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+                <div>
+                  <div class="text-[var(--muted-foreground)]">可行入局区</div>
+                  <div class="font-mono tabular-nums font-semibold mt-0.5">${fmtPrice(item.entryLow, item.currency)}–${fmtPrice(item.entryHigh, item.currency).replace(item.currency, '')}</div>
+                </div>
+                <div>
+                  <div class="text-[var(--muted-foreground)]">止盈 TP1 / TP2</div>
+                  <div class="font-mono tabular-nums font-semibold text-[var(--success)] mt-0.5">${fmtPrice(item.tp1, item.currency)} / ${fmtPrice(item.tp2, item.currency).replace(item.currency, '')}</div>
+                  <div class="font-mono text-[var(--muted-foreground)]">+${tp1Pct}% / +${tp2Pct}%</div>
+                </div>
+                <div>
+                  <div class="text-[var(--muted-foreground)]">止损 SL</div>
+                  <div class="font-mono tabular-nums font-semibold text-[var(--error)] mt-0.5">${fmtPrice(item.sl, item.currency)}</div>
+                  <div class="font-mono text-[var(--muted-foreground)]">${slPct}%</div>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                  <span>价位结构图</span>
+                  <span class="font-mono tabular-nums text-[var(--foreground)]">盈亏比 <strong class="text-[var(--success)]">${item.rr}</strong></span>
+                </div>
+                <div class="relative h-6 flex items-center">
+                  <div class="w-full h-1.5 rounded-full bg-[var(--border)] relative">
+                    <div class="absolute top-0 h-1.5 rounded-l-full bg-[var(--error)] opacity-50" style="left:${slPos}%; width:${Math.max(1, eLowPos - slPos)}%"></div>
+                    <div class="absolute top-0 h-1.5 bg-[var(--primary)]" style="left:${eLowPos}%; width:${Math.max(2, eHighPos - eLowPos)}%"></div>
+                    <div class="absolute top-0 h-1.5 rounded-r-full bg-[var(--success)] opacity-60" style="left:${eHighPos}%; width:${Math.max(1, tp2Pos - eHighPos)}%"></div>
+                  </div>
+                  <div class="absolute w-2 h-2 rounded-full bg-[var(--error)] -translate-x-1/2" style="left:${slPos}%"></div>
+                  <div class="absolute w-2 h-2 rounded-full bg-[var(--success)] -translate-x-1/2" style="left:${tp1Pos}%"></div>
+                  <div class="absolute w-2.5 h-2.5 rounded-full border-2 border-[var(--success)] bg-[var(--card)] -translate-x-1/2" style="left:${tp2Pos}%"></div>
+                  <div class="absolute -top-0.5 w-0.5 h-6 bg-[var(--foreground)] -translate-x-1/2" style="left:${curPos}%"></div>
+                </div>
+                <div class="flex justify-between text-xs font-mono text-[var(--muted-foreground)]">
+                  <span>SL ${fmtPrice(item.sl, item.currency)}</span>
+                  <span>盘前价</span>
+                  <span>TP2 ${fmtPrice(item.tp2, item.currency)}</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-xs">
+                <div class="font-medium text-[var(--foreground)]">催化：${item.catalyst}</div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">${item.rationale}</p>
+                <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                  <span class="text-[var(--muted-foreground)]">开盘触发：</span>${item.trigger}
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-[var(--border)] flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">${item.sizeNote}</span>
+              <span class="font-mono tabular-nums text-[var(--foreground)]">
+                参考量: <strong>${qtyDisplay}</strong> (~${allocPct.toFixed(0)}%)
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = b.dataset.tab === activeTab
+            ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]';
+        });
+        renderCards();
+      });
+    });
+
+    document.getElementById('capitalInput').addEventListener('input', renderCards);
+    document.getElementById('riskPctInput').addEventListener('change', renderCards);
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', async (e) => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        e.target.textContent = '已复制链接 ✓';
+        setTimeout(() => { e.target.textContent = '复制分享链接'; }, 1800);
+      } catch (_) {}
+    });
+
+    fetch('./reports.json')
+      .then(r => r.ok ? r.json() : [])
+      .then(list => {
+        if (!Array.isArray(list) || !list.length) return;
+        const sel = document.getElementById('archiveSelect');
+        sel.innerHTML = list.map((it, idx) =>
+          `<option value="${it.file}" ${it.file === CURRENT_FILE ? 'selected' : ''}>${it.date}${idx === 0 ? '（最新）' : ''} · ${it.regime}</option>`
+        ).join('');
+        sel.addEventListener('change', () => {
+          if (sel.value) window.location.href = './' + sel.value;
+        });
+      })
+      .catch(() => {});
+
+    renderCards();
+  </script>
+</body>
+</html>
