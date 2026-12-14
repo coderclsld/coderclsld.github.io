@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美股盘前交易计划 (OKX 实盘版) | 2026-12-14</title>
+  <meta name="description" content="2026年12月14日（周一）北京时间21:00 美股盘前实时行情、ORCL财报前瞻、G20催化与OKX可执行挂单计划" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --error: #dc2626;
+      --warning: #d97706;
+      --surface-soft: #f1f5f9;
+    }
+    html.dark {
+      --background: #0b0f19;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --surface-soft: #1e293b;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+    .soft-box {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .muted { color: var(--muted-foreground); }
+    .text-up { color: var(--success); }
+    .text-down { color: var(--error); }
+    .text-warn { color: var(--warning); }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .price-track {
+      position: relative;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(239,68,68,0.35) 0%, rgba(59,130,246,0.35) 38%, rgba(34,197,94,0.45) 100%);
+    }
+    .price-track-short {
+      position: relative;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(34,197,94,0.45) 0%, rgba(59,130,246,0.35) 62%, rgba(239,68,68,0.35) 100%);
+    }
+    .marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      border: 2px solid var(--card);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--background) 85%, transparent); border-color: var(--border);">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-bold" style="background: var(--primary); color: #fff;">PM</span>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">美股盘前实盘交易计划 · OKX 专版</h1>
+          <p class="text-xs muted">2026-12-14（周一）21:00 CST · 美股冬令时 22:30 开盘</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="archiveSelect" class="text-xs px-2.5 py-1.5 rounded-lg card focus:outline-none cursor-pointer" title="切换历史报告">
+          <option value="">加载历史报告...</option>
+        </select>
+        <button id="copyLinkBtn" class="text-xs px-3 py-1.5 rounded-lg card hover:opacity-80 transition cursor-pointer">
+          📋 复制链接
+        </button>
+        <button id="themeToggle" class="text-xs px-3 py-1.5 rounded-lg card hover:opacity-80 transition cursor-pointer">
+          ☀️ 浅色
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- Regime Hero -->
+    <section class="card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-500 border border-amber-500/30">美股盘前 · 事件前震荡</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30">执行平台：OKX 永续 (-USDT-SWAP)</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30">ORCL 今晚盘后财报 (±15%)</span>
+        </div>
+        <span class="text-xs muted">行情来源：CoinDesk (OKX/Gate.io)、Investing.com、StockTitan、Kitco（21:00 CST）</span>
+      </div>
+
+      <p class="text-sm sm:text-base leading-relaxed">
+        <strong>今晚盘前定调：股稳币弱、黄金精准回踩黄金坑，警惕盘后 ORCL 财报放大波动。</strong>
+        美股三大期指微涨（标普期货 <span class="text-up font-semibold">+0.23%</span>、纳指期货 <span class="text-up font-semibold">+0.10%</span>、道指期货 <span class="text-up font-semibold">+0.26%</span>），但 VIX 升至 <strong>23.58</strong>、美元指数走强至 <strong>105.43</strong>，压制加密与贵金属短线回调——<strong>OKX ETH 已回踩至 $1,452</strong>（精准触及早间回调接多带），<strong>现货黄金下探 $3,686</strong> 进入高性价比避险吸筹区。
+      </p>
+
+      <!-- Live Macro Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1">
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">标普500 期货</div>
+          <div class="text-base font-bold mt-0.5">7,082.0</div>
+          <div class="text-xs text-up">+0.23% (SPY +0.47%)</div>
+        </div>
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">纳指100 期货</div>
+          <div class="text-base font-bold mt-0.5">26,339.3</div>
+          <div class="text-xs text-up">+0.10% (QQQ +0.27%)</div>
+        </div>
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">VIX / 10Y美债</div>
+          <div class="text-base font-bold mt-0.5">23.58 / 4.87%</div>
+          <div class="text-xs text-warn">VIX +1.42% · 偏高</div>
+        </div>
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">BTC (OKX/Gate)</div>
+          <div class="text-base font-bold mt-0.5">$46,863</div>
+          <div class="text-xs text-down">-1.73% · ETF净流入$5.71亿</div>
+        </div>
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">ETH (OKX 实时)</div>
+          <div class="text-base font-bold mt-0.5">$1,452.2</div>
+          <div class="text-xs text-down">-1.41% · 触发回踩区</div>
+        </div>
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">黄金 XAU 现货</div>
+          <div class="text-base font-bold mt-0.5">$3,686.4</div>
+          <div class="text-xs text-down">-1.16% · 破MA20试支撑</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watchlist / Active Tracking Alert (Privacy-safe: NO personal USD amounts) -->
+    <section class="card rounded-2xl p-5 border-l-4" style="border-left-color: var(--warning);">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+        <h2 class="text-base font-bold flex items-center gap-2">🎯 重点跟踪标的 · 21:00 实时状态提醒</h2>
+        <span class="text-xs muted">仅展示价位信号，已自动隐藏个人仓位金额</span>
+      </div>
+      <div class="grid md:grid-cols-3 gap-3 text-sm">
+        <div class="soft-box rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">ETH-USDT-SWAP</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/15 text-emerald-400">已触及入场区</span>
+          </div>
+          <div class="text-xs muted">OKX 现价 <strong class="text-foreground">$1,452.2</strong> ｜ 参考入场 $1,458 ｜ 止损 $1,420</div>
+          <p class="text-xs leading-relaxed">已精准回踩接单，当前轻微浮亏约 -0.4%，距止损缓冲充足。美股开盘若 BTC 守住 $46,200 拿稳等反弹；严守 $1,420 止损不加仓摊平。</p>
+        </div>
+        <div class="soft-box rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">AMZN-USDT-SWAP</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-500/15 text-blue-400">逼近/触及一档</span>
+          </div>
+          <div class="text-xs muted">盘前参考 <strong class="text-foreground">$253.2–$254.4</strong> ｜ 观察位 $253.8 / $252.0</div>
+          <p class="text-xs leading-relaxed">Wells Fargo 今日上调目标价构成利好。一档 $253.8 处于触发边缘，若开盘后拉升浮盈 +2% 以上，建议在明早 ORCL 财报前上移止损至保本。</p>
+        </div>
+        <div class="soft-box rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">XAU-USDT-SWAP</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/15 text-amber-400">黄金坑已现</span>
+          </div>
+          <div class="text-xs muted">现货回踩 <strong class="text-foreground">$3,686.4</strong> ｜ 建议入场 $3,685–$3,695</div>
+          <p class="text-xs leading-relaxed">受美元指数走强拖累跌至近 3 日低点带，正好提供高盈亏比避险建仓窗口，可作为科技+加密多头的优质防御底仓。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalysts & Risks -->
+    <section class="grid md:grid-cols-2 gap-4">
+      <div class="card rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-bold">⚡ 今晚盘前四大核心催化</h2>
+        <ul class="space-y-2.5 text-sm">
+          <li class="flex gap-2">
+            <span class="text-rose-400 font-bold">01</span>
+            <span><strong>Oracle (ORCL) 今晚盘后发财报（北京时间明早 ~05:00）：</strong>盘前涨近 +2.7% 至 ~$99.8。期权隐含 ±15% 波动，市场高度关注其 OpenAI 算力履约及 AI 融资成本（CDS 创历史新高），将直接定调明日 AI 板块情绪。</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-emerald-400 font-bold">02</span>
+            <span><strong>美银 (BofA) 上调 AI 光通信与芯片评级：</strong>Coherent (COHR) 盘前 +3.4%，Marvell (MRVL) 盘前 +2.1%，管理层确认超大规模云厂订单已排至 2028 年，缓和上周西弗吉尼亚数据中心项目延期的恐慌。</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-amber-400 font-bold">03</span>
+            <span><strong>Anthropic (ANT) 明日迎 3.03 亿股解禁：</strong>约 $350–370 亿美元股票将于 12 月 15 日解禁，盘前逆势下跌 -3.3% 至 ~$117.5；但 12 月 21 日将纳入纳斯达克 100，呈现「短期承压、深跌有承接」特征。</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-blue-400 font-bold">04</span>
+            <span><strong>迈阿密 G20 峰会开幕 & 超级央行周倒计时：</strong>中美领导人私宴受关注，但美方高官提前向彭博降温称难有重大突破；周二美国 11 月 PPI、周四欧/英央行+MU财报+NVDA听证会、周五日央行加息轮番登场。</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-bold">🛡️ 今晚开盘风控与避雷清单</h2>
+        <div class="space-y-2.5 text-sm">
+          <div class="soft-box rounded-xl p-3">
+            <div class="font-semibold text-rose-400">❌ 严禁重仓赌 ORCL-USDT-SWAP 财报</div>
+            <p class="text-xs muted mt-1">盘前已被抢跑拉高至 ~$100，财报后无论大涨大跌都可能直接跳空越过止损，等明早财报落地走趋势再做。</p>
+          </div>
+          <div class="soft-box rounded-xl p-3">
+            <div class="font-semibold text-amber-400">⚠️ 暂不追多 NVDA-USDT-SWAP (~$128)</div>
+            <p class="text-xs muted mt-1">周四美商务部长 Lutnick 将出席国会出口管制听证会，叠加 10-Q 披露合规罚款风险，上方抛压重。</p>
+          </div>
+          <div class="soft-box rounded-xl p-3">
+            <div class="font-semibold text-blue-400">✅ 仓位与杠杆纪律</div>
+            <p class="text-xs muted mt-1">总部署保证金控制在总资金 <strong>35%–45%</strong>，留足 55%+ 现金应对周二 PPI 与周四超级央行日；所有 OKX 永续坚持 <strong>逐仓 + 2x–3x 低杠杆 + 挂单自带 SL/TP</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trade Setups -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-bold">📋 今晚 OKX 可执行挂单计划（6 大精选标的）</h2>
+        <div class="flex flex-wrap gap-2">
+          <button class="tab-btn active text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer" data-filter="all">全部 (6)</button>
+          <button class="tab-btn text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer" style="border-color: var(--border);" data-filter="us">美股 TradFi (4)</button>
+          <button class="tab-btn text-xs px-3 py-1.5 rounded-lg border transition cursor-pointer" style="border-color: var(--border);" data-filter="macro">加密 & 黄金 (2)</button>
+        </div>
+      </div>
+
+      <div id="tradeGrid" class="grid md:grid-cols-2 gap-4">
+        <!-- Card 1: AMZN -->
+        <article class="trade-card card rounded-2xl p-5 space-y-4" data-cat="us">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold">AMZN-USDT-SWAP</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/15 text-emerald-400">做多 LONG</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-500/15 text-blue-400">核心首选 ★★★★☆</span>
+              </div>
+              <p class="text-xs muted mt-0.5">亚马逊 · 美股 TradFi 永续</p>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-bold">$253.2 – $254.4</div>
+              <div class="text-xs text-up">昨收 $252.39 (+1.00%)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">入场区间</div>
+              <div class="font-bold text-blue-400 mt-0.5">$252.0–253.8</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">止损 SL</div>
+              <div class="font-bold text-down mt-0.5">$246.5</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">TP1 / TP2</div>
+              <div class="font-bold text-up mt-0.5">$263 / $267</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">盈亏比 / 仓位</div>
+              <div class="font-bold mt-0.5">1:1.9 · 12%</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="price-track">
+              <div class="marker bg-rose-500" style="left: 10%;" title="SL $246.5"></div>
+              <div class="marker bg-blue-500" style="left: 42%;" title="Entry $253"></div>
+              <div class="marker bg-emerald-400" style="left: 80%;" title="TP1 $263"></div>
+              <div class="marker bg-emerald-500" style="left: 95%;" title="TP2 $267"></div>
+            </div>
+            <div class="flex justify-between text-[11px] muted">
+              <span>SL $246.5 (-2.6%)</span>
+              <span>Entry $252.0–253.8</span>
+              <span>TP $263 / $267 (+5.5%)</span>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1 leading-relaxed">
+            <p><strong>开盘观察：</strong>22:30 开盘后若回踩 $252–$253.8 缩量企稳且守住 VWAP，分批持有；避开 ORCL 财报直击与 NVDA 听证会风险。</p>
+            <p class="muted"><strong>基本面与风控：</strong>Wells Fargo 今日上调目标价，AWS 积压订单达 $578B；建议逐仓 2x–3x，若盘后 ORCL 财报前浮盈超 +2% 建议止损移至保本。</p>
+          </div>
+        </article>
+
+        <!-- Card 2: XAU -->
+        <article class="trade-card card rounded-2xl p-5 space-y-4" data-cat="macro">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold">XAU-USDT-SWAP</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/15 text-emerald-400">做多 LONG</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/15 text-amber-400">避险底仓 ★★★★★</span>
+              </div>
+              <p class="text-xs muted mt-0.5">现货黄金 · OKX 大宗永续</p>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-bold">$3,686.4</div>
+              <div class="text-xs text-down">-1.16% (黄金坑)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">入场区间</div>
+              <div class="font-bold text-blue-400 mt-0.5">$3,685–3,695</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">止损 SL</div>
+              <div class="font-bold text-down mt-0.5">$3,662</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">TP1 / TP2</div>
+              <div class="font-bold text-up mt-0.5">$3,760 / $3,820</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">盈亏比 / 仓位</div>
+              <div class="font-bold mt-0.5">1:2.8 · 15%</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="price-track">
+              <div class="marker bg-rose-500" style="left: 10%;" title="SL $3,662"></div>
+              <div class="marker bg-blue-500" style="left: 30%;" title="Entry $3,690"></div>
+              <div class="marker bg-emerald-400" style="left: 72%;" title="TP1 $3,760"></div>
+              <div class="marker bg-emerald-500" style="left: 95%;" title="TP2 $3,820"></div>
+            </div>
+            <div class="flex justify-between text-[11px] muted">
+              <span>SL $3,662 (-0.8%)</span>
+              <span>Entry $3,685–3,695</span>
+              <span>TP $3,760 / $3,820 (+3.5%)</span>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1 leading-relaxed">
+            <p><strong>开盘观察：</strong>美债 10Y 收益率小幅回落至 4.873%，黄金回踩近 3 日低点与 MA20 ($3,698) 下沿，只要美盘守住 $3,680 即构成高胜率反抽买点。</p>
+            <p class="muted"><strong>基本面与风控：</strong>本周欧/英/日央行密集议息 + 中东局势未稳，黄金是最优防御对冲仓；建议逐仓 2x–3x。</p>
+          </div>
+        </article>
+
+        <!-- Card 3: ETH -->
+        <article class="trade-card card rounded-2xl p-5 space-y-4" data-cat="macro">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold">ETH-USDT-SWAP</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/15 text-emerald-400">做多 LONG</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-500/15 text-blue-400">回踩波段 ★★★☆☆</span>
+              </div>
+              <p class="text-xs muted mt-0.5">以太坊 · OKX 加密永续</p>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-bold">$1,452.2</div>
+              <div class="text-xs text-down">-1.41% (Gate $1,452.1)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">入场区间</div>
+              <div class="font-bold text-blue-400 mt-0.5">$1,448–1,458</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">止损 SL</div>
+              <div class="font-bold text-down mt-0.5">$1,420</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">TP1 / TP2</div>
+              <div class="font-bold text-up mt-0.5">$1,525 / $1,555</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">盈亏比 / 仓位</div>
+              <div class="font-bold mt-0.5">1:2.3 · 10%</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="price-track">
+              <div class="marker bg-rose-500" style="left: 10%;" title="SL $1,420"></div>
+              <div class="marker bg-blue-500" style="left: 34%;" title="Entry $1,453"></div>
+              <div class="marker bg-emerald-400" style="left: 78%;" title="TP1 $1,525"></div>
+              <div class="marker bg-emerald-500" style="left: 95%;" title="TP2 $1,555"></div>
+            </div>
+            <div class="flex justify-between text-[11px] muted">
+              <span>SL $1,420 (-2.3%)</span>
+              <span>Entry $1,448–1,458</span>
+              <span>TP $1,525 / $1,555 (+7.0%)</span>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1 leading-relaxed">
+            <p><strong>开盘观察：</strong>联动纳指与 BTC ($46,863)。BTC 现货 ETF 刚现 +$5.71 亿净流入但 ETH 基金仍小幅流出，美盘若 BTC 守住 $46,200 将带动 ETH 修复至 $1,500+。</p>
+            <p class="muted"><strong>风险提示：</strong>若 BTC 放量跌破 $46,000，严格执行 $1,420 止损，切忌扛单或补仓拉低均价。</p>
+          </div>
+        </article>
+
+        <!-- Card 4: AVGO -->
+        <article class="trade-card card rounded-2xl p-5 space-y-4" data-cat="us">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold">AVGO-USDT-SWAP</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/15 text-emerald-400">低吸埋伏 LONG</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-500/15 text-blue-400">强势芯片 ★★★★☆</span>
+              </div>
+              <p class="text-xs muted mt-0.5">博通 · 美股 TradFi 永续</p>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-bold">$351.0 – $351.9</div>
+              <div class="text-xs text-up">昨收 $350.80 (+8.72%)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">埋伏挂单</div>
+              <div class="font-bold text-blue-400 mt-0.5">$341.0–345.0</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">止损 SL</div>
+              <div class="font-bold text-down mt-0.5">$331.0</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">TP1 / TP2</div>
+              <div class="font-bold text-up mt-0.5">$362 / $372</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">盈亏比 / 仓位</div>
+              <div class="font-bold mt-0.5">1:2.1 · 8%</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="price-track">
+              <div class="marker bg-rose-500" style="left: 10%;" title="SL $331"></div>
+              <div class="marker bg-blue-500" style="left: 36%;" title="Entry $343"></div>
+              <div class="marker bg-emerald-400" style="left: 76%;" title="TP1 $362"></div>
+              <div class="marker bg-emerald-500" style="left: 95%;" title="TP2 $372"></div>
+            </div>
+            <div class="flex justify-between text-[11px] muted">
+              <span>SL $331 (-3.5%)</span>
+              <span>Entry $341–345 (回踩接)</span>
+              <span>TP $362 / $372 (+8.5%)</span>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1 leading-relaxed">
+            <p><strong>开盘观察：</strong>不追现价！专等今晚开盘获利盘回吐或盘后 ORCL 财报若不及预期误杀 AI 芯片板块时，在 MA5 ($346.7) 下方低吸。</p>
+            <p class="muted"><strong>逻辑：</strong>12月9日财报业绩与定制 ASIC 订单大超预期，叠加今日 BofA 上调光通信/芯片评级，是半导体板块最强领涨龙头。</p>
+          </div>
+        </article>
+
+        <!-- Card 5: META -->
+        <article class="trade-card card rounded-2xl p-5 space-y-4" data-cat="us">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold">META-USDT-SWAP</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/15 text-rose-400">对冲做空 SHORT</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/15 text-amber-400">轻仓防御 ★★★☆☆</span>
+              </div>
+              <p class="text-xs muted mt-0.5">Meta Platforms · 美股 TradFi 永续</p>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-bold">~$687.9</div>
+              <div class="text-xs text-up">昨收 $687.34 (+5.85%)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">挂空区间</div>
+              <div class="font-bold text-blue-400 mt-0.5">$694.5–698.0</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">止损 SL</div>
+              <div class="font-bold text-down mt-0.5">$706.5</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">TP1 / TP2</div>
+              <div class="font-bold text-up mt-0.5">$672 / $660</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">盈亏比 / 仓位</div>
+              <div class="font-bold mt-0.5">1:2.8 · 6%</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="price-track-short">
+              <div class="marker bg-emerald-500" style="left: 8%;" title="TP2 $660"></div>
+              <div class="marker bg-emerald-400" style="left: 32%;" title="TP1 $672"></div>
+              <div class="marker bg-blue-500" style="left: 74%;" title="Short Entry $696"></div>
+              <div class="marker bg-rose-500" style="left: 92%;" title="SL $706.5"></div>
+            </div>
+            <div class="flex justify-between text-[11px] muted">
+              <span>TP $660 / $672 (+5.2%)</span>
+              <span>Short $694.5–698</span>
+              <span>SL $706.5 (-1.5%)</span>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1 leading-relaxed">
+            <p><strong>开盘观察：</strong>现价 $688 不追空！仅当开盘惯性拉升至近 20 日前高 $695–$698 遇阻放量滞涨时触发，用来对冲 AMZN/ETH 多头组合。</p>
+            <p class="muted"><strong>逻辑：</strong>单日暴涨 +5.85% 后偏离 MA20 ($644.3) 达 +7%，窄止损博均值回归盈亏比极佳，严格逐仓 2x。</p>
+          </div>
+        </article>
+
+        <!-- Card 6: ANTHROPIC -->
+        <article class="trade-card card rounded-2xl p-5 space-y-4" data-cat="us">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold">ANTHROPIC-USDT-SWAP</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/15 text-rose-400">事件短空 SHORT</span>
+                <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/15 text-amber-400">解禁博弈 ★★★☆☆</span>
+              </div>
+              <p class="text-xs muted mt-0.5">Anthropic (ANT) · 明日 3.03 亿股解禁</p>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-bold">~$117.5</div>
+              <div class="text-xs text-down">盘前 -3.3% (昨收 $121.64)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">反抽挂空</div>
+              <div class="font-bold text-blue-400 mt-0.5">$120.0–122.0</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">止损 SL</div>
+              <div class="font-bold text-down mt-0.5">$126.5</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">TP1 / TP2</div>
+              <div class="font-bold text-up mt-0.5">$112 / $108</div>
+            </div>
+            <div class="soft-box rounded-lg p-2">
+              <div class="muted">盈亏比 / 仓位</div>
+              <div class="font-bold mt-0.5">1:2.2 · 5%</div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="price-track-short">
+              <div class="marker bg-emerald-500" style="left: 10%;" title="TP2 $108"></div>
+              <div class="marker bg-emerald-400" style="left: 32%;" title="TP1 $112"></div>
+              <div class="marker bg-blue-500" style="left: 72%;" title="Short Entry $121"></div>
+              <div class="marker bg-rose-500" style="left: 92%;" title="SL $126.5"></div>
+            </div>
+            <div class="flex justify-between text-[11px] muted">
+              <span>TP $108 / $112 (+10%)</span>
+              <span>Short $120–122</span>
+              <span>SL $126.5 (-4.5%)</span>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1 leading-relaxed">
+            <p><strong>开盘观察：</strong>明日（12月15日）3.03 亿股解禁（约 $350–370 亿），今早盘前已承压 -3.3%；若开盘反抽 $120–$122 缺口受阻可轻仓短空。</p>
+            <p class="muted"><strong>注意切换：</strong>12月21日将纳入纳斯达克 100 指数，短空务必在周二解禁砸盘至 $108–$112 区间见好就收，切忌恋战。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dynamic Position & Risk Calculator -->
+    <section class="card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-bold">🧮 OKX 逐仓风险与仓位计算器</h2>
+        <span class="text-xs muted">单笔最大亏损建议控制在账户总资金的 1%–2%</span>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+        <label class="space-y-1">
+          <span class="muted">账户本金 (USDT)</span>
+          <input id="calcEquity" type="number" value="10000" class="w-full px-3 py-2 rounded-lg soft-box focus:outline-none" />
+        </label>
+        <label class="space-y-1">
+          <span class="muted">单笔最大亏损 (%)</span>
+          <input id="calcRiskPct" type="number" step="0.5" value="1.5" class="w-full px-3 py-2 rounded-lg soft-box focus:outline-none" />
+        </label>
+        <label class="space-y-1">
+          <span class="muted">入场价 ($)</span>
+          <input id="calcEntry" type="number" step="0.1" value="253.0" class="w-full px-3 py-2 rounded-lg soft-box focus:outline-none" />
+        </label>
+        <label class="space-y-1">
+          <span class="muted">止损价 ($)</span>
+          <input id="calcSl" type="number" step="0.1" value="246.5" class="w-full px-3 py-2 rounded-lg soft-box focus:outline-none" />
+        </label>
+        <label class="space-y-1">
+          <span class="muted">逐仓杠杆 (x)</span>
+          <input id="calcLev" type="number" step="1" min="1" max="10" value="3" class="w-full px-3 py-2 rounded-lg soft-box focus:outline-none" />
+        </label>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm pt-1">
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">允许最大亏损</div>
+          <div id="resRiskAmt" class="text-base font-bold text-down mt-0.5">$150.00</div>
+        </div>
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">止损距离</div>
+          <div id="resSlPct" class="text-base font-bold mt-0.5">2.57%</div>
+        </div>
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">建议名义仓位 (USDT)</div>
+          <div id="resNotional" class="text-base font-bold text-blue-400 mt-0.5">$5,838.46</div>
+        </div>
+        <div class="soft-box rounded-xl p-3">
+          <div class="text-xs muted">所需逐仓保证金</div>
+          <div id="resMargin" class="text-base font-bold text-up mt-0.5">$1,946.15</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs muted py-4 border-t" style="border-color: var(--border);">
+      本报告基于公开实时行情与技术结构生成，仅作波段交易计划参考，不构成任何收益承诺。杠杆合约风险较高，请务必严守逐仓与止损纪律。
+    </footer>
+  </main>
+
+  <script>
+    // Theme toggle
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    function syncThemeBtn() {
+      themeBtn.textContent = html.classList.contains('dark') ? '☀️ 浅色' : '🌙 深色';
+    }
+    if (localStorage.getItem('mr_theme') === 'light') html.classList.remove('dark');
+    syncThemeBtn();
+    themeBtn.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      localStorage.setItem('mr_theme', html.classList.contains('dark') ? 'dark' : 'light');
+      syncThemeBtn();
+    });
+
+    // Copy link
+    const copyBtn = document.getElementById('copyLinkBtn');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = '✅ 已复制';
+        setTimeout(() => copyBtn.textContent = '📋 复制链接', 1800);
+      } catch {
+        copyBtn.textContent = '链接: ' + window.location.pathname;
+      }
+    });
+
+    // Filter tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.trade-card').forEach(card => {
+          card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // Risk calculator
+    function updateCalc() {
+      const eq = parseFloat(document.getElementById('calcEquity').value) || 0;
+      const rPct = parseFloat(document.getElementById('calcRiskPct').value) || 0;
+      const entry = parseFloat(document.getElementById('calcEntry').value) || 0;
+      const sl = parseFloat(document.getElementById('calcSl').value) || 0;
+      const lev = Math.max(1, parseFloat(document.getElementById('calcLev').value) || 1);
+      const riskAmt = eq * (rPct / 100);
+      const slDist = entry > 0 ? Math.abs(entry - sl) / entry : 0;
+      const notional = slDist > 0 ? riskAmt / slDist : 0;
+      const margin = notional / lev;
+      document.getElementById('resRiskAmt').textContent = '$' + riskAmt.toFixed(2);
+      document.getElementById('resSlPct').textContent = (slDist * 100).toFixed(2) + '%';
+      document.getElementById('resNotional').textContent = '$' + notional.toLocaleString('en-US', {maximumFractionDigits: 2});
+      document.getElementById('resMargin').textContent = '$' + margin.toLocaleString('en-US', {maximumFractionDigits: 2});
+    }
+    ['calcEquity','calcRiskPct','calcEntry','calcSl','calcLev'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalc);
+    });
+    updateCalc();
+
+    // Archive dropdown
+    fetch('./reports.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(list => {
+        const sel = document.getElementById('archiveSelect');
+        sel.innerHTML = '';
+        list.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.file || (item.date + '.html');
+          opt.textContent = `${item.date} · ${item.regime || '报告'}`;
+          if (item.date === '2026-12-14-premarket') opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener('change', e => {
+          if (e.target.value) window.location.href = './' + e.target.value;
+        });
+      })
+      .catch(() => {
+        document.getElementById('archiveSelect').innerHTML = '<option>2026-12-14-premarket · 美股盘前</option>';
+      });
+  </script>
+</body>
+</html>
