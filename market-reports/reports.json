@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-15-premarket",
+    "file": "2026-12-15-premarket.html",
+    "regime": "美股盘前",
+    "summary": "纳指期货+0.80%回暖，NET签6亿AI大单盘前飙+5.6%、ORCL超预期；距21:30美国PPI仅30分钟，精选AVGO/AMZN/NET/MU/BTC/NG双档挂单，21:32自动实盘指挥"
+  },
+  {
     "date": "2026-12-15",
     "file": "2026-12-15.html",
     "regime": "洗盘防御·静待PPI",
