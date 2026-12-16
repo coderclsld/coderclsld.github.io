@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>美股盘前实盘计划 · 2026-12-16 21:00 CST (V3 机构台)</title>
+<title>美股盘前预案 · 2026-12-17 (00:07 CST 提前触发版 · V3 机构台)</title>
 <style>
   :root {
     --bg: #0b0f17; --surface: #131a26; --surface-2: #192233; --border: #253147;
@@ -25,8 +25,8 @@
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 56px; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
   .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 18px; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2px; }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.12rem; font-weight: 700; letter-spacing: 0.2px; }
   .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(244,63,94,0.35); }
   .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
@@ -37,14 +37,13 @@
   button:hover, select:hover { border-color: var(--accent); }
   .notice { background: var(--amber-bg); border: 1px solid rgba(245,158,11,0.35); color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; margin-bottom: 18px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
-  @media (max-width: 900px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
   .card h2 { font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .card h3 { font-size: 0.94rem; margin-bottom: 8px; }
   .kpi-label { font-size: 0.78rem; color: var(--muted); }
-  .kpi-val { font-size: 1.45rem; font-weight: 800; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .kpi-val { font-size: 1.42rem; font-weight: 800; margin: 2px 0; font-variant-numeric: tabular-nums; }
   .kpi-sub { font-size: 0.78rem; color: var(--muted); }
   .up { color: var(--green); } .dn { color: var(--red); } .warn { color: var(--amber); }
   .section-title { font-size: 1.05rem; font-weight: 700; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
@@ -80,8 +79,8 @@
 <div class="wrap">
   <div class="topbar">
     <div class="brand">
-      <span class="badge badge-red">🔴 美股盘前 · V3 机构台</span>
-      <h1>2026-12-16 21:00 CST 美股盘前实盘计划</h1>
+      <span class="badge badge-red">🔴 美股盘前预案 · V3 机构台</span>
+      <h1>2026-12-17 美股盘前实盘计划（00:07 CST 提前触发版）</h1>
     </div>
     <div class="controls">
       <select id="historySelect" aria-label="历史报告">
@@ -93,226 +92,226 @@
   </div>
 
   <div class="notice">
-    <strong>⏱️ 数据源透明说明（21:00 CST 定时自动运行）：</strong> 无人值守沙盒拦截交易所 API 直连，宏观四指标、美股期指与大宗商品采用 <strong>Investing.com 21:00 实时行情边栏</strong>，OKX 永续合约精细价位锚定 <strong>19:29 CST OKX V2 实盘扫描</strong>（美股盘前 30 分钟内将公布 21:30 零售销售，请严格按预设止盈止损挂单）。
+    <strong>⏱️ 触发时间与数据源透明说明（2026-12-17 00:07 CST）：</strong> 本计划由工作日盘前定时任务提前触发于北京时间周四凌晨 <strong>00:07 CST</strong>（美东周三 11:07 AM 盘中）；无人值守模式下沙盒拦截交易所直连（退出码 2），盘面价格严格锚定 6 分钟前 <strong>00:01 CST OKX V2 实盘扫描</strong>，并结合 Reuters / Investing / TIOmarkets / FXNX 梳理周四 12/17 超级央行日历。今日 <strong>10:00 CST</strong> 早报及 <strong>21:00 CST</strong> 盘前将自动刷新最新盘口。
   </div>
 
   <div class="regime-banner">
     <div>
-      <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">🔴 宏观红绿灯：高波动防御红灯（VIX 24.52 · DXY 106.06 飙升 · US10Y 4.851%）</div>
+      <div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">🔴 宏观红绿灯：高波动防御红灯（VIX 24.99 · DXY 106.42 · US10Y 4.87% · USD/JPY 162.12）</div>
       <div style="font-size:0.86rem;color:var(--muted);">
-        纪律：总保证金严格压在 <strong>≤ 50%–60%</strong>｜单边多单最多 <strong>1 只硬催化独立龙头</strong>｜主战场为「数据洗盘低吸强龙头 + 反抽高空弱势/事件股」｜保留 ≥ 40% 现金防 21:30 / 22:00 / 23:30 三重插针。
+        纪律：总保证金上限压在 <strong>≤ 50%</strong>｜单边多单最多 <strong>1 只硬催化独立龙头</strong>｜主战场为「全周期破位反抽高空（BTC / XAU）+ 硬订单短多（MU 财报前落袋）」｜保留 ≥ 60% 现金缓冲迎战周四英/欧央行 + 美光财报。
       </div>
     </div>
-    <span class="badge badge-amber">距 21:30 零售销售：30 分钟</span>
+    <span class="badge badge-amber">周四 12/17 超级央行 &amp; 财报前瞻</span>
   </div>
 
   <div class="grid-4">
     <div class="card">
       <div class="kpi-label">恐慌指数 VIX</div>
-      <div class="kpi-val dn">24.52</div>
-      <div class="kpi-sub">-3.46%｜仍高于 24 防御红线</div>
+      <div class="kpi-val dn">24.99</div>
+      <div class="kpi-sub">-1.61%｜坚守 ≥24 红灯线</div>
     </div>
     <div class="card">
       <div class="kpi-label">美元指数 DXY</div>
-      <div class="kpi-val warn">106.06</div>
-      <div class="kpi-sub">+0.64%｜英国CPI 3.6% 助推强美元</div>
+      <div class="kpi-val warn">106.42</div>
+      <div class="kpi-sub">+0.66%｜强美元持续压制加密与黄金</div>
     </div>
     <div class="card">
-      <div class="kpi-label">美国 10 年期美债 US10Y</div>
-      <div class="kpi-val warn">4.851%</div>
-      <div class="kpi-sub">+0.33%｜市场计价 1 月加息概率 77%-85%</div>
+      <div class="kpi-label">10年期美债 US10Y / 日元</div>
+      <div class="kpi-val warn">4.87%</div>
+      <div class="kpi-sub">+0.66%｜USD/JPY 162.12 (+0.22%)</div>
     </div>
     <div class="card">
-      <div class="kpi-label">纳指 100 期货 / WTI 原油</div>
-      <div class="kpi-val up">26,010.6</div>
-      <div class="kpi-sub">US100 +1.10%｜WTI $76.68 (+1.31%)</div>
+      <div class="kpi-label">加密与黄金破位锚点</div>
+      <div class="kpi-val dn">$42,766</div>
+      <div class="kpi-sub">BTC -4.58%｜XAU $3,622.8 (-2.12%)</div>
     </div>
   </div>
 
-  <div class="section-title">⚡ 今晚 21:30 美国 11 月零售销售三剧本（核心决战）</div>
+  <div class="section-title">⚡ 周四 12/17 超级央行日 &amp; 宏观数据三剧本（北京时间）</div>
   <div class="card" style="margin-bottom:18px;">
     <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">
-      <strong>预期共识：</strong>名义零售月率 <strong>0.0%</strong>（前值 +0.2%）；核心零售（除汽车）<strong>-0.1%</strong>（前值 +0.6%）；控制组（GDP 直接输入项）预期 <strong>+0.4%</strong>。注意 11 月汽油价格大跌 15.6% 会人为拉低名义值，美联储紧盯核心与控制组；Kalshi 预测市场押注名义 &gt;0.0% 概率约 59%。
+      <strong>周四密集节点：</strong><code>20:00</code> 英国央行利率决议（预期 4.00% → 4.25%，5-0-4 胶着投票）｜<code>21:00</code> 埃森哲 (ACN) 财报｜<code>21:15 / 21:45</code> <strong>欧洲央行利率决议</strong>（99% 计价加息 25bps 至 2.75%）与拉加德发布会｜<code>21:30</code> 美国初请失业金 &amp; 费城联储｜<code>22:00</code> <strong>商务部长 Lutnick 芯片出口管制听证会</strong>｜次日 <code>05:00</code> <strong>美光 (MU)</strong> &amp; 耐克 (NKE) 盘后财报。
     </p>
     <table>
       <thead>
         <tr>
-          <th>21:30 数据剧本</th>
-          <th>美债 / 美元 / 纳指反应</th>
+          <th>周四催化剧本</th>
+          <th>汇率 / 美债 / 板块反应</th>
           <th>OKX 临盘执行动作</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><span class="badge badge-green">剧本 A · 温和符合</span><br><span class="mono">名义 ≤ 0.0%，核心 ≤ -0.1%</span></td>
-          <td>美债收益率回落，1 月加息担忧降温，AI 强龙头延续修复</td>
-          <td>低吸区接 <strong>ANT / AVGO</strong>（二选一）；<strong>CL 原油</strong>反弹至 $77.2+ 轻仓高空</td>
+          <td><span class="badge badge-red">剧本 A · 鹰派连击</span><br><span class="mono">英/欧央行齐加息且拉加德偏鹰 + 初请强劲</span></td>
+          <td>DXY 与 US10Y 续冲高位，风险资产与黄金/加密承压破位</td>
+          <td>执行 <strong>BTC / XAU</strong> 反抽高空主线；严控多单仓位，远离受听证压制的 NVDA</td>
         </tr>
         <tr>
-          <td><span class="badge badge-amber">剧本 B · 表面冷核心粘</span><br><span class="mono">名义 ~0.0%，核心 ≥ +0.2%</span></td>
-          <td>高开回落、剧烈双边洗盘，板块冰火分化加剧</td>
-          <td>不追开盘脉冲，严等贴盘口挂单区间成交，严禁重仓单边硬扛</td>
+          <td><span class="badge badge-amber">剧本 B · 符合预期、分化震荡</span><br><span class="mono">加息落地但暗示后续暂停 + 初请平稳</span></td>
+          <td>指数在 US100 25,800–26,250 区间拉锯，存储硬件独强</td>
+          <td>高抛低吸不追高，<strong>MU 吃苹果大单预期在 23:00 财报前落袋</strong>，绝不赌财报</td>
         </tr>
         <tr>
-          <td><span class="badge badge-red">剧本 C · 全面过热</span><br><span class="mono">名义 ≥ +0.3% 且核心 ≥ +0.3%</span></td>
-          <td>1 月加息概率冲向 90%+，DXY 突破 106.5，科技/加密/黄金齐砸</td>
-          <td>立刻撤掉多单挂单；顺势关注 <strong>BTC</strong> 破位空与 <strong>CRWV</strong> 冲高衰竭空</td>
+          <td><span class="badge badge-green">剧本 C · 意外鸽派</span><br><span class="mono">英央行意外按兵不动或初请飙升 &gt;24 万</span></td>
+          <td>美元短线回吐，纳指与高成长 AI 修复反弹</td>
+          <td>防 <strong>BTC / XAU</strong> 空单反抽扫损；观察 <strong>ANT $125–$126.5</strong> 缩量企稳低吸博周五纳指调仓</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="section-title">📡 八大维度盘前核心催化（21:00 最新快讯）</div>
+  <div class="section-title">📡 八大维度最新核心催化（00:01–00:07 CST 实盘捕捉）</div>
   <div class="grid-2">
     <div class="card">
-      <h3>1. 财报与产业链硬催化（AI 硬件回血）</h3>
+      <h3>1. AI 巨头突遭多州联合起诉 &amp; 监管施压</h3>
       <ul class="clean">
-        <li><strong>Jabil (JBL) 盘前暴涨 +8.8%</strong>：Q1 FY27 业绩全面超预期并上调指引，直接验证 AI 服务器与云基建订单强劲，利好 <strong>AVGO / MU / SNDK</strong> 产业链。</li>
-        <li><strong>STMicroelectronics (STM) 盘前涨 +5%+</strong>：与 AWS 签下第二份多年数十亿美元 AI 数据中心激光芯片大单，并授予亚马逊 1,360 万股认股权证。</li>
-        <li><strong>明晚核弹财报预览</strong>：<strong>美光 (MU)</strong> 周四盘后发布财报（指引营收 ~$615 亿、调整后 EPS $38.15，盘前已涨 ~3%），叠加 <strong>LEN</strong> 今晚盘后及 <strong>NKE/ACN</strong> 明晚。</li>
+        <li><strong>4–5 州总检察长联合诉讼</strong>：在罗德岛联邦法院起诉 <strong>Anthropic (ANT)、OpenAI、Meta、Google、SpaceX (SPCX)</strong> 等，申请初步禁令叫停未通过独立安全审计的高危 AI 训练；<code>ANT</code> 从 $135.42 闪崩至 $127.62（仍在 1D 多头 MA5 $126.29 上方），<code>SPCX</code> 回落至 $147.04。</li>
+        <li><strong>NY AG 调查 NVDA 董事会</strong>：叠加周四 22:00 商务部长 Lutnick 参议院听证会，<code>NVDA</code> 报 $119.60–$119.80（1D 空头 BEAR）。</li>
+        <li><strong>严禁在诉讼闪崩中徒手接飞刀</strong>：等待 <code>ANT</code> 回踩 $125.0–$126.5 缩量企稳再看周五纳指 100 约 $127 亿被动买盘。</li>
       </ul>
     </div>
     <div class="card">
-      <h3>2. VIP 发声、投行升降级与宏观大宗</h3>
+      <h3>2. 苹果 $85 亿存储大单、EIA 原油与加密失血</h3>
       <ul class="clean">
-        <li><strong>Trump–Xi 晚宴通稿 vs 路透重磅</strong>：新华社称特朗普表示愿对华出口更多芯片、双方同意芯片合作（但白宫未发细则、未提 1/10 休战延期）；同时路透曝黄仁勋个人争议报道，叠加工业部长 Lutnick 周四出口管制听证，<strong>NVDA</strong> 盘前仅微弹 +1.03%（日线仍空头）。</li>
-        <li><strong>投行最新动作</strong>：巴克莱上调 <strong>Caterpillar (CAT)</strong> 至超配、上调 RSG，下调 CMI/WM/MTZ；摩根士丹利下调 <strong>General Dynamics (GD)</strong>；ARK 昨披露买入 $1.459 亿 <strong>ANTHROPIC</strong> 并减持 $526 万 <strong>NVDA</strong>。</li>
-        <li><strong>SpaceX / 加密 / 大宗</strong>：马斯克确认 <strong>星舰 Flight 16 瞄准周日发射</strong>；<strong>BTC 现货 ETF 连续第 4 日净流出（-$2.508 亿）</strong>、恐慌指数 <strong>5/100</strong>；伊拉克外海油轮遇袭 + API 去库 -143 万桶推升 WTI 至 $76.68，黄金受央行加息周压制回落至 $3,675。</li>
+        <li><strong>苹果与美光 (MU) 签 $85 亿大单</strong>：采购美国本土制造 LPDDR5X 用于苹果自研 5G 基带（叠加 <code>JBL</code> 财报暴涨 +14.5%、Susquehanna 力挺 <code>SNDK</code>），存储成全场唯一真强势（<code>MU $785.42 +2.37%</code>、<code>WDC $334.11</code>、<code>SNDK $88.02 +4.18%</code>）。</li>
+        <li><strong>EIA 原油意外大幅去库 -207.4 万桶</strong>（预期累库 +210 万桶），<code>CL</code> 顶在 $77.56 (+2.16%) 高位，暂不逆势做空原油。</li>
+        <li><strong>加密 ETF 连 4 日净流出</strong>：近期流出达 -$7.82 亿，叠加周五日本央行加息至 1.50%（96.8% 概率）压制，<code>BTC $42,766 (-4.58%)</code>（费率 +0.0062% 无逼空）、<code>XAU $3,622.8 (-2.12%)</code>（4H 六连阴）均呈全周期干净空头。</li>
       </ul>
     </div>
   </div>
 
-  <div class="section-title">🎯 今晚 OKX 永续合约高胜率实盘方案（严格日线门禁 · 逐仓 2x–3x）</div>
+  <div class="section-title">🎯 OKX 永续合约稳健波段方案（严格日线门禁 · 逐仓 2x–3x）</div>
   <div class="grid-2">
     <div class="trade-card">
       <div class="trade-head">
         <div>
-          <span class="badge badge-green">主攻多 · 1D BULL</span>
-          <span class="badge badge-blue">纳指100 纳入逼空</span>
-          <h3 style="margin-top:6px;">ANTHROPIC-USDT-SWAP（ANTUSDT 永续）</h3>
+          <span class="badge badge-red">顺势反抽空 · 1D/4H/15m 全空</span>
+          <span class="badge badge-blue">FR +0.0062% 无逼空</span>
+          <h3 style="margin-top:6px;">BTC-USDT-SWAP（比特币永续 · 与黄金二选一）</h3>
         </div>
         <div class="mono" style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;">~$134.21</div>
-          <div class="up" style="font-size:0.78rem;">19:29 OKX 锚点 · 盘前 +3.5%</div>
+          <div style="font-size:1.1rem;font-weight:800;">$42,766</div>
+          <div class="dn" style="font-size:0.78rem;">00:01 OKX 实盘 -4.58%</div>
         </div>
       </div>
       <div class="trade-meta">
-        <div><span>贴盘口低吸区间</span><strong>$130.5 – $131.8</strong></div>
-        <div><span>止损 SL（严守）</span><strong class="dn">$126.80</strong></div>
-        <div><span>TP1 (平50%移保本) / TP2</span><strong class="up">$138.0 / $143.0</strong></div>
+        <div><span>分批反抽挂空区间</span><strong>$43,050 / $43,500</strong></div>
+        <div><span>止损 SL（严守）</span><strong class="dn">$44,350</strong></div>
+        <div><span>TP1 (平50%移保本) / TP2</span><strong class="up">$41,600 / $40,300</strong></div>
       </div>
       <div class="bar-wrap">
         <div class="bar-track">
           <div class="bar-sl" style="width:27%;"></div>
           <div class="bar-tp" style="left:27%;width:73%;"></div>
         </div>
-        <div class="bar-labels"><span>SL $126.8</span><span>Entry $131.2</span><span>TP1 $138.0</span><span>TP2 $143.0</span></div>
+        <div class="bar-labels"><span>SL $44,350</span><span>Entry ~$43,275</span><span>TP1 $41,600</span><span>TP2 $40,300</span></div>
       </div>
       <p style="font-size:0.83rem;color:var(--muted);">
-        <strong>逻辑与风控（R:R 1.6 – 2.7｜逐仓 3x）：</strong>12/15 3.03 亿股解禁消化完毕反创新高，ARK 扫货 $1.459 亿，周五尾盘迎纳指 100 约 $127 亿被动买盘 + 负资金费率逼空。<strong>绝不在 $134+ 追高</strong>，只等 21:30 零售数据回踩接低吸（与 AVGO 二选一，红灯市仅留 1 只多单）。
+        <strong>逻辑与风控（R:R 1.6 – 2.8｜逐仓 3x）：</strong>现货 ETF 连续 4 日失血 + 美元 106.42 破位走强 + 周五日本央行加息预期压顶；资金费率仍为正值，无拥挤空头轧空隐患。反抽分批进场，严禁追地板，达 TP1 立刻平半仓移保本。
       </p>
     </div>
 
     <div class="trade-card">
       <div class="trade-head">
         <div>
-          <span class="badge badge-green">稳健多 · 1D BULL</span>
-          <span class="badge badge-blue">JBL/AWS 产业链催化</span>
-          <h3 style="margin-top:6px;">AVGO-USDT-SWAP（博通永续）</h3>
+          <span class="badge badge-red">顺势反抽空 · 1D BEAR</span>
+          <span class="badge badge-amber">4H 六连阴破位</span>
+          <h3 style="margin-top:6px;">XAU-USDT-SWAP（黄金永续 · 与 BTC 二选一）</h3>
         </div>
         <div class="mono" style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;">~$356.95</div>
-          <div class="up" style="font-size:0.78rem;">19:29 OKX 锚点 · 1D MA5 $356.2</div>
+          <div style="font-size:1.1rem;font-weight:800;">$3,622.8</div>
+          <div class="dn" style="font-size:0.78rem;">00:01 OKX 实盘 -2.12%</div>
         </div>
       </div>
       <div class="trade-meta">
-        <div><span>贴盘口低吸区间</span><strong>$351.0 – $352.8</strong></div>
-        <div><span>止损 SL（严守）</span><strong class="dn">$344.00</strong></div>
-        <div><span>TP1 (平50%移保本) / TP2</span><strong class="up">$365.0 / $374.0</strong></div>
+        <div><span>分批反抽挂空区间</span><strong>$3,632 / $3,646</strong></div>
+        <div><span>止损 SL（严守）</span><strong class="dn">$3,680</strong></div>
+        <div><span>TP1 (平50%移保本) / TP2</span><strong class="up">$3,585 / $3,540</strong></div>
       </div>
       <div class="bar-wrap">
         <div class="bar-track">
-          <div class="bar-sl" style="width:26%;"></div>
-          <div class="bar-tp" style="left:26%;width:74%;"></div>
+          <div class="bar-sl" style="width:29%;"></div>
+          <div class="bar-tp" style="left:29%;width:71%;"></div>
         </div>
-        <div class="bar-labels"><span>SL $344.0</span><span>Entry $352.0</span><span>TP1 $365.0</span><span>TP2 $374.0</span></div>
+        <div class="bar-labels"><span>SL $3,680</span><span>Entry ~$3,639</span><span>TP1 $3,585</span><span>TP2 $3,540</span></div>
       </div>
       <p style="font-size:0.83rem;color:var(--muted);">
-        <strong>逻辑与风控（R:R 1.6 – 2.8｜逐仓 3x）：</strong>2027 AI 芯片营收指引翻倍至 $1,250 亿，叠加热门谷歌 TPU v10 抢单 + 今晚 JBL 业绩暴涨 +8.8% 印证 AI 硬件景气度。注意使用<strong>永续合约</strong>而非现货，不追 $357，等数据洗盘回踩 $351–$352.8 介入。
+        <strong>逻辑与风控（R:R 1.3 – 2.4｜逐仓 3x）：</strong>英央行、欧央行、日本央行超级加息周推升全球实际利率与美元，1D MA5 ($3,672) / MA20 ($3,710) 双压制，4H 六连阴跌势丝滑，受单一突发消息扰动低于加密，适合稳健型反抽空。
       </p>
     </div>
 
     <div class="trade-card">
       <div class="trade-head">
         <div>
-          <span class="badge badge-red">事件高空 · 禁追地板</span>
-          <span class="badge badge-amber">12/18 纳指100 剔除</span>
-          <h3 style="margin-top:6px;">CRWV-USDT-SWAP（CoreWeave 永续）</h3>
+          <span class="badge badge-green">硬催化短多 · 1D BULL</span>
+          <span class="badge badge-amber">周四 23:00 财报前必平</span>
+          <h3 style="margin-top:6px;">MU-USDT-SWAP（美光永续）</h3>
         </div>
         <div class="mono" style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;">~$42.89</div>
-          <div class="warn" style="font-size:0.78rem;">盘前薄流动性逼空中 · 严控仓位</div>
+          <div style="font-size:1.1rem;font-weight:800;">$785.42</div>
+          <div class="up" style="font-size:0.78rem;">1D BULL · MA5 $778.98</div>
         </div>
       </div>
       <div class="trade-meta">
-        <div><span>冲高衰竭空 / 右侧破位空</span><strong>$43.5–$44.2 / 破$41.8</strong></div>
-        <div><span>止损 SL（绝不放宽）</span><strong class="dn">$45.20</strong></div>
-        <div><span>TP1 (平50%移保本) / TP2</span><strong class="up">$38.5 / $34.0</strong></div>
+        <div><span>贴盘口分批低吸</span><strong>$785.0 / $777.0</strong></div>
+        <div><span>止损 SL（严守）</span><strong class="dn">$761.0</strong></div>
+        <div><span>TP1 (平50%移保本) / TP2</span><strong class="up">$806.0 / $828.0</strong></div>
       </div>
       <div class="bar-wrap">
         <div class="bar-track">
-          <div class="bar-sl" style="width:16%;"></div>
-          <div class="bar-tp" style="left:16%;width:84%;"></div>
+          <div class="bar-sl" style="width:29%;"></div>
+          <div class="bar-tp" style="left:29%;width:71%;"></div>
         </div>
-        <div class="bar-labels"><span>SL $45.2</span><span>Entry $43.8</span><span>TP1 $38.5</span><span>TP2 $34.0</span></div>
+        <div class="bar-labels"><span>SL $761</span><span>Entry ~$781</span><span>TP1 $806</span><span>TP2 $828</span></div>
       </div>
       <p style="font-size:0.83rem;color:var(--muted);">
-        <strong>逻辑与风控（R:R 3.8 – 7.0｜逐仓 2x–3x）：</strong>基本面极弱（下周一剔除纳指 100 触发周五尾盘被动基金清仓 + $475 亿债务），但因 $40 看跌期权过于拥挤，盘前正发生薄流动性逼空。<strong>严禁逆势重仓加码或把止损拉宽到 $50</strong>，只等开盘后拉高滞涨或跌破分时均线轻仓空。
+        <strong>逻辑与风控（R:R 1.3 – 2.4｜逐仓 2x–3x）：</strong>苹果 $85 亿本土存储大单 + JBL 业绩验证驱动存储板块全线走强。<strong>铁律：美光于周五凌晨 05:00 CST 发布 Q1 财报（$615 亿营收大考），周四 23:00 CST 财报前必须离场或仅留极轻利润仓，绝不赌财报开奖！</strong>
       </p>
     </div>
 
     <div class="trade-card">
       <div class="trade-head">
         <div>
-          <span class="badge badge-red">大宗高空 · 1D BEAR</span>
-          <span class="badge badge-amber">23:30 EIA 原油库存</span>
-          <h3 style="margin-top:6px;">CL-USDT-SWAP（WTI 原油永续）</h3>
+          <span class="badge badge-amber">观察埋伏多 · 等企稳</span>
+          <span class="badge badge-blue">周五纳指 $127 亿被动买盘</span>
+          <h3 style="margin-top:6px;">ANTHROPIC-USDT-SWAP（ANTUSDT 永续）</h3>
         </div>
         <div class="mono" style="text-align:right;">
-          <div style="font-size:1.1rem;font-weight:800;">$76.68</div>
-          <div class="warn" style="font-size:0.78rem;">21:00 实时期货 +1.31%</div>
+          <div style="font-size:1.1rem;font-weight:800;">$127.62</div>
+          <div class="warn" style="font-size:0.78rem;">受诉讼闪崩回落 · FR -0.0169%</div>
         </div>
       </div>
       <div class="trade-meta">
-        <div><span>借 EIA 冲高挂空区间</span><strong>$77.20 – $77.80</strong></div>
-        <div><span>止损 SL（严守）</span><strong class="dn">$79.50</strong></div>
-        <div><span>TP1 (平50%移保本) / TP2</span><strong class="up">$73.80 / $71.00</strong></div>
+        <div><span>缩量企稳低吸观察区</span><strong>$125.0 – $126.5</strong></div>
+        <div><span>止损 SL（跌破MA5离场）</span><strong class="dn">$122.20</strong></div>
+        <div><span>TP1 / TP2</span><strong class="up">$133.5 / $139.0</strong></div>
       </div>
       <div class="bar-wrap">
         <div class="bar-track">
-          <div class="bar-sl" style="width:24%;"></div>
-          <div class="bar-tp" style="left:24%;width:76%;"></div>
+          <div class="bar-sl" style="width:21%;"></div>
+          <div class="bar-tp" style="left:21%;width:79%;"></div>
         </div>
-        <div class="bar-labels"><span>SL $79.5</span><span>Entry $77.5</span><span>TP1 $73.8</span><span>TP2 $71.0</span></div>
+        <div class="bar-labels"><span>SL $122.2</span><span>Watch $125.8</span><span>TP1 $133.5</span><span>TP2 $139.0</span></div>
       </div>
       <p style="font-size:0.83rem;color:var(--muted);">
-        <strong>逻辑与风控（R:R 1.9 – 3.3｜逐仓 3x 轻仓）：</strong>日线跌破 $80 半年颈线仍属空头，IEA/大摩 2027 过剩预期压制上方；短线因伊拉克外海油轮遇袭 + API 意外去库推高，利用 23:30 EIA 脉冲在 $77.2–$77.8 轻仓挂空，切忌重仓硬接。
+        <strong>逻辑与风控（R:R 2.1 – 3.7｜逐仓 3x）：</strong>日线仍处多头且 1D MA5 ($126.29) 就在脚下，同时周五尾盘将迎纳指 100 纳入被动买盘。但当前 4 州诉讼情绪尚待消化，<strong>绝不徒手接急跌飞刀</strong>，须等缩量止跌并出现 15m 企稳结构再挂单。
       </p>
     </div>
   </div>
 
   <div class="card" style="margin-bottom:18px;">
-    <h2>🗓️ 今晚至周五「核弹事件」时间表与观察池（北京时间）</h2>
+    <h2>🗓️ 周四至周五 12/17–12/18「核弹事件」时间表（北京时间）</h2>
     <table>
       <thead>
-        <tr><th>时间</th><th>重磅事件</th><th>观察池标的与应对</th></tr>
+        <tr><th>时间</th><th>重磅事件</th><th>观察池标的与风控纪律</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">今晚 21:30</td><td><strong>美国 11 月零售销售月率</strong>（预期 0.0% / 核心 -0.1%）</td><td>决定今夜风险偏好；若大热则关注 <strong>BTC-USDT-SWAP</strong> 跌破 $43,300 后反抽 $43,900 顺势空</td></tr>
-        <tr><td class="mono">今晚 22:00 / 22:45</td><td>美联储副主席 <strong>Bowman 讲话</strong> &amp; 标普 PMI 初值</td><td>鹰派口风防科技股冲高回落；同时盯 <strong>SPCX-USDT-SWAP</strong> 回踩 $147.0–$148.0 博周日星舰发射</td></tr>
-        <tr><td class="mono">今晚 23:30</td><td><strong>美国 EIA 周度原油库存</strong></td><td>检验 WTI 原油 $77.2–$77.8 压力位，轻仓做反抽高空</td></tr>
-        <tr><td class="mono">周四 12/17 盘后</td><td><strong>ECB 加息决议 + Lutnick 出口听证 + MU/NKE/ACN 财报</strong></td><td>美光 (MU) 财报日内潜在 ±10%–15% 巨震，建议财报落地后做右侧趋势，不赌财报</td></tr>
-        <tr><td class="mono">周五 12/18 全天</td><td><strong>日本央行加息至 1.50% (96.8%概率) + 三巫日 + 纳指100 调仓</strong></td><td>全球流动性大考：<strong>ANT</strong> 尾盘迎被动买盘 vs <strong>CRWV</strong> 被动清仓；加密/币股防日元套息平仓冲击</td></tr>
+        <tr><td class="mono">周四 20:00</td><td><strong>英国央行 (BoE) 利率决议</strong>（预期升至 4.25%，5-0-4 胶着）</td><td>观察英镑与美元指数波动，决定黄金 <code>XAU</code> 是否继续下探</td></tr>
+        <tr><td class="mono">周四 21:00–21:45</td><td><strong>埃森哲 (ACN) 财报 + 欧央行加息至 2.75% + 美国初请</strong></td><td>拉加德 2027 通胀与加息措辞定调全球利率压制强弱</td></tr>
+        <tr><td class="mono">周四 22:00</td><td><strong>商务部长 Lutnick 芯片出口管制参院听证</strong></td><td>直接考验 <code>NVDA</code> ($119.6 1D BEAR) 及对华半导体板块波动</td></tr>
+        <tr><td class="mono">周五 05:00</td><td><strong>美光 (MU) &amp; 耐克 (NKE) 盘后财报</strong>（$615 亿营收测试）</td><td><code>MU</code> / <code>SNDK</code> 潜在 ±10%–15% 巨震；仅博财报前波段，财报后等右侧</td></tr>
+        <tr><td class="mono">周五 12/18 全天</td><td><strong>日本央行加息至 1.50% (96.8%) + 三巫日 + 纳指 100 调仓</strong></td><td>日元套息平仓压制加密/币股（<code>BTC/MSTR</code>），尾盘关注 <code>ANT</code> 买盘与 <code>CRWV</code> 抛压</td></tr>
       </tbody>
     </table>
   </div>
@@ -359,12 +358,12 @@
       const opt = document.createElement('option');
       opt.value = item.file || (item.date + '.html');
       opt.textContent = `${item.date} · ${item.regime || ''}`;
-      if (opt.value.includes('2026-12-16-premarket')) opt.selected = true;
+      if (opt.value.includes('2026-12-17-premarket')) opt.selected = true;
       sel.appendChild(opt);
     });
     sel.onchange = () => { if (sel.value) location.href = './' + sel.value; };
   }).catch(() => {
-    document.getElementById('historySelect').innerHTML = '<option value="">2026-12-16-premarket</option>';
+    document.getElementById('historySelect').innerHTML = '<option value="">2026-12-17-premarket</option>';
   });
   function recalc() {
     const eq = Math.max(0, parseFloat(document.getElementById('cEq').value) || 0);
