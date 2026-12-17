@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-17 每日交易分析报告（V4 硬风控版）</title>
+<style>
+:root {
+  --bg: #0b0f17; --surface: #121826; --surface-2: #192235; --border: #25314a;
+  --text: #e6edf7; --muted: #93a4c2; --accent: #3b82f6; --green: #10b981;
+  --red: #ef4444; --amber: #f59e0b; --purple: #a855f7;
+}
+[data-theme="light"] {
+  --bg: #f4f7fb; --surface: #ffffff; --surface-2: #edf2f8; --border: #d5dfec;
+  --text: #0f172a; --muted: #475569; --accent: #2563eb; --green: #059669;
+  --red: #dc2626; --amber: #d97706; --purple: #7c3aed;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+.sub { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, button { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.b-amber { background: rgba(245,158,11,0.16); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+.b-green { background: rgba(16,185,129,0.16); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
+.b-red { background: rgba(239,68,68,0.16); color: var(--red); border: 1px solid rgba(239,68,68,0.35); }
+.b-blue { background: rgba(59,130,246,0.16); color: var(--accent); border: 1px solid rgba(59,130,246,0.35); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.card h2 { font-size: 1.08rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.metric { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.metric .lbl { font-size: 0.78rem; color: var(--muted); }
+.metric .val { font-size: 1.35rem; font-weight: 700; margin: 2px 0; }
+.metric .chg { font-size: 0.8rem; }
+.up { color: var(--green); } .dn { color: var(--red); } .warn { color: var(--amber); }
+.alert { border-left: 4px solid var(--amber); background: rgba(245,158,11,0.08); padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem; }
+.alert.danger { border-left-color: var(--red); background: rgba(239,68,68,0.08); }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+.table-wrap { overflow-x: auto; }
+.plan-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.plan-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+.bar-wrap { margin: 14px 0 8px; }
+.bar-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #ef4444 0%, #ef4444 33%, #3b82f6 33%, #3b82f6 55%, #10b981 55%, #10b981 100%); position: relative; }
+.bar-labels { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+.calc-grid label { font-size: 0.78rem; color: var(--muted); display: block; margin-bottom: 4px; }
+.calc-grid input { width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem; }
+.calc-out { margin-top: 12px; padding: 10px 12px; background: var(--surface-2); border-radius: 8px; font-size: 0.88rem; }
+ul { padding-left: 18px; }
+li { margin-bottom: 6px; font-size: 0.9rem; }
+footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 16px 0 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>📊 每日多市场短线波段早报 · 2026-12-17（周四）</h1>
+      <div class="sub">V4 硬风控机构交易台版 · OKX &amp; Gate.io 09:35 CST 实盘直连 · 仅作量化风控研究参考</div>
+    </div>
+    <div class="controls">
+      <select id="histSelect" title="历史报告"><option value="">历史报告归档…</option></select>
+      <button onclick="copyLink()">复制本页链接</button>
+      <button onclick="toggleTheme()">切换深/浅色</button>
+    </div>
+  </header>
+
+  <div class="alert">
+    <strong>⚠️ V4 实盘总定调（🟡 震荡分化 · 超级事件日防守）：</strong>
+    白天（<code>06:00–21:00 CST</code>）属美股盘外薄流动性时段，且今晚至明早连续迎来<strong>英国央行、欧央行加息、美国商务部长 Lutnick 芯片出口听证会、美光 (MU) 盘后财报与明日日本央行加息</strong>五大核弹。<strong>白天强烈建议空仓观望、绝不追盘外拉升、绝不逆势盲空</strong>；仅保留 1 个事件洗盘后的 <code>AVGO</code> ATR 数学低吸预案。
+  </div>
+
+  <!-- Macro Thermometers -->
+  <div class="card">
+    <h2>🌡️ 宏观四大体温计 &amp; 市场红绿灯 <span class="badge b-amber">🟡 CHOPPY MIXED · 保证金上限 ≤ 50%</span></h2>
+    <div class="grid-4">
+      <div class="metric"><div class="lbl">恐慌指数 VIX</div><div class="val">23.77</div><div class="chg up">-3.41%（略回落至 24 警戒线下）</div></div>
+      <div class="metric"><div class="lbl">美元指数 DXY</div><div class="val">106.49</div><div class="chg warn">-0.12%（仍压在年内高位）</div></div>
+      <div class="metric"><div class="lbl">美债 10Y 收益率</div><div class="val">4.89%</div><div class="chg dn">+1.16%（高利率压制科技估值）</div></div>
+      <div class="metric"><div class="lbl">美元/日元 USD/JPY</div><div class="val">162.06</div><div class="chg warn">-0.05%（明日 BOJ 96.8% 加息）</div></div>
+    </div>
+  </div>
+
+  <!-- Subsector Heatmap + V4 Risk Gate -->
+  <div class="card">
+    <h2>🛡️ OKX V4 硬风控体检表（1D 趋势 · RSI14 · ATR14 · 硬熔断门禁）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>OKX 合约</th><th>09:35 现价</th><th>24h%</th><th>1D 趋势</th><th>RSI14</th><th>ATR14 (日波幅)</th><th>OI 变化</th><th>资金费率</th><th>V4 硬熔断判定</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>AVGO-USDT-SWAP</code></td><td><strong>$364.56</strong></td><td class="up">+4.76%</td><td><span class="badge b-green">BULL</span></td><td>61.5</td><td>$17.38 (4.8%)</td><td>平</td><td>0.000%</td><td><span class="badge b-green">✅ 多头达标（唯一低吸预案）</span></td></tr>
+          <tr><td><code>MU-USDT-SWAP</code></td><td><strong>$810.18</strong></td><td class="up">+9.36%</td><td><span class="badge b-green">BULL</span></td><td>59.0</td><td>$53.97 (6.7%)</td><td>+0.4%</td><td>0.000%</td><td><span class="badge b-amber">⏳ 明早05:00财报，12h禁赌</span></td></tr>
+          <tr><td><code>ANTHROPIC-USDT-SWAP</code></td><td><strong>$132.97</strong></td><td class="up">+2.28%</td><td><span class="badge b-green">BULL</span></td><td>66.7</td><td>$8.57 (6.4%)</td><td>+0.4%</td><td class="dn">-0.017%</td><td><span class="badge b-red">🚫 禁空（负费率逼空+纳指纳入）</span></td></tr>
+          <tr><td><code>SNDK-USDT-SWAP</code></td><td><strong>$92.66</strong></td><td class="up">+14.62%</td><td><span class="badge b-amber">MIX</span></td><td>15.1</td><td>$26.56 (28.7%)</td><td class="up">+1.2% 真主力↑</td><td>0.000%</td><td><span class="badge b-red">🚫 禁空 / 波动过大禁追</span></td></tr>
+          <tr><td><code>CRWV-USDT-SWAP</code></td><td><strong>$47.41</strong></td><td class="up">+16.63%</td><td><span class="badge b-amber">MIX</span></td><td>51.9</td><td>$4.61 (9.7%)</td><td>+0.9%</td><td>0.000%</td><td><span class="badge b-amber">⚠️ 观望（撞$47.5-$48.7阻力）</span></td></tr>
+          <tr><td><code>NVDA-USDT-SWAP</code></td><td><strong>$125.06</strong></td><td class="up">+5.91%</td><td><span class="badge b-amber">MIX</span></td><td>39.6</td><td>$9.16 (7.3%)</td><td>+0.6%</td><td>0.000%</td><td><span class="badge b-amber">⚠️ 等22:00 Lutnick听证会</span></td></tr>
+          <tr><td><code>BTC-USDT-SWAP</code></td><td><strong>$44,765.1</strong></td><td class="up">+0.44%</td><td><span class="badge b-red">BEAR</span></td><td>34.4</td><td>$3,357.5 (7.5%)</td><td>+0.8%</td><td>+0.004%</td><td><span class="badge b-red">🚫 禁空（RSI&lt;35 + 恐贪6）</span></td></tr>
+          <tr><td><code>XAU-USDT-SWAP</code></td><td><strong>$3,676.0</strong></td><td class="dn">-0.44%</td><td><span class="badge b-red">BEAR</span></td><td>44.2</td><td>$83.09 (2.3%)</td><td>0.0%</td><td>0.000%</td><td><span class="badge b-amber">⚠️ 观望（等欧英央行落地）</span></td></tr>
+          <tr><td><code>CL-USDT-SWAP</code></td><td><strong>$78.69</strong></td><td class="up">+3.34%</td><td><span class="badge b-amber">MIX</span></td><td>40.9</td><td>$2.24 (2.9%)</td><td>+0.2%</td><td>0.000%</td><td><span class="badge b-amber">⚠️ EIA去库-207万桶，禁空</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 8D Intelligence & Devil's Advocate -->
+  <div class="card">
+    <h2>📡 8 维机构情报雷达 &amp; 魔鬼代言人排雷</h2>
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:0.95rem;margin-bottom:8px;color:var(--green);">🚀 隔夜与早盘核心催化</h3>
+        <ul>
+          <li><strong>美股深 V 轧空反转</strong>：连跌 5 天后标普收涨 <code>+1.17%</code>、纳指 <code>+1.48%</code>，<code>US100</code> 飙至 <code>26,348 (+2.70%)</code>；存储板块领涨（均值 <code>+11.37%</code>：<code>MU +9.36%</code>、<code>SNDK +14.62%</code>、<code>WDC +13.10%</code>）。</li>
+          <li><strong>苹果 × 美光 $85 亿大单</strong>：Apple 官宣与美光签美国本土存储长期供应协议，引爆日韩芯片链（<code>KORU +14.37%</code>、<code>SKHYNIX +8.41%</code>）。</li>
+          <li><strong>ARK Invest 12/16 最新交易披露</strong>：Cathie Wood 加仓 <code>$1,600 万</code> 加密股（<code>COIN</code> / <code>CRCL</code>）及 Absci，同时减持约 <code>$800 万</code> <code>META</code> 与 <code>AMZN</code>。</li>
+          <li><strong>加密与亚太分化</strong>：BTC 现货 ETF 连续流出（<code>-$2.51 亿</code>），恐慌贪婪指数徘徊 <code>5–6/100</code> 历史极值；港股恒指跌至 19 个月新低（<code>21,957</code>），中概显著弱于日韩半导体。</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:0.95rem;margin-bottom:8px;color:var(--red);">😈 魔鬼代言人反向排雷（避坑清单）</h3>
+        <ul>
+          <li><strong>严禁追高 <code>SNDK / SNXX / MUU</code></strong>：<code>SNDK</code> 虽暴涨 <code>+14.6%</code> 但并非苹果协议签署方，且日均 ATR 高达 <code>28.7%</code>，极易冲高回落。</li>
+          <li><strong><code>ANTHROPIC (ANT)</code> 隐藏诉讼毛刺</strong>：12/16 美国 4 州总检察长联合起诉 OpenAI/Anthropic/Meta 等要求叫停高危 AI 模型，虽有 12/21 纳入纳指 100 被动买盘护体，短线盘中易现突发砸针。</li>
+          <li><strong><code>NVDA / 半导体</code> 政策雷区</strong>：今晚 <code>22:00 CST</code> 美国商务部长 Howard Lutnick 赴参议院接受芯片出口管制质询，鹰派措辞可能触发盘中急挫。</li>
+          <li><strong><code>BTC</code> 极恐禁空</strong>：<code>RSI14 = 34.4</code> + 恐贪 <code>6/100</code>，随时触发空头回补插针，V4 代码已强制禁空。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actionable Plan (V4 Disciplined: Cash Daytime + 1 Post-Event Pullback Setup) -->
+  <div class="card">
+    <h2>🎯 今日 V4 精选策略（白天主推空仓观望 · 仅保留 1 个事件后低吸预案）</h2>
+    <div class="plan-card">
+      <div class="plan-head">
+        <div>
+          <strong style="font-size:1.05rem;">唯一预案：<code>AVGO-USDT-SWAP</code>（博通 · 定制 ASIC 龙一）</strong>
+          <span class="badge b-green" style="margin-left:6px;">做多 LONG（等事件回踩）</span>
+          <span class="badge b-blue" style="margin-left:4px;">逐仓 2x–3x · 单笔最大亏 ≤ 2%</span>
+        </div>
+        <div style="font-size:0.85rem;color:var(--muted);">现价 $364.56 | 1D BULL | ATR14 $17.38 (4.8%)</div>
+      </div>
+      <ul>
+        <li><strong>入场条件（绝不在白天 $364.5 追高）</strong>：等今晚 <code>21:15</code> 欧央行 + <code>22:00</code> Lutnick 听证会无实质芯片重拳后，回踩 <strong><code>$355.0 – $358.0</code></strong> 企稳分批接多（均价约 <code>$356.5</code>）。</li>
+        <li><strong>ATR 数学硬止损</strong>：<strong><code>$338.5</code></strong>（距均价 <code>-$18.0</code> ≈ <code>1.04× ATR14</code>，通过压小仓位确保触损仅亏总资金 <code>1.5%–2%</code>，避免被毛刺洗出）。</li>
+        <li><strong>分批止盈</strong>：<strong>TP1 <code>$376.0</code></strong>（强制平 50% + 剩余止损移至保本位）｜<strong>TP2 <code>$392.0</code></strong>（盈亏比 <strong><code>1 : 1.97</code></strong>）。</li>
+        <li><strong>结构/时间证伪提前离场线</strong>：若今晚 <code>22:00</code> 听证会公布新增 AI 芯片出口禁令，或放量跌破 <code>$350.0</code> 且 4H 无法收回，不等 <code>$338.5</code> 硬止损先主动平半仓认错。</li>
+      </ul>
+      <div class="bar-wrap">
+        <div class="bar-track"></div>
+        <div class="bar-labels">
+          <span class="dn">SL $338.5 (-5.0%)</span>
+          <span style="color:var(--accent);font-weight:600;">低吸区 $355–$358</span>
+          <span class="up">TP1 $376.0 (+5.5%)</span>
+          <span class="up">TP2 $392.0 (+10.0%)</span>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:0.86rem;color:var(--muted);">
+      📌 <strong>未来 48h 事件埋伏观察池（暂不挂单，落地走右侧）：</strong>① <code>MU-USDT-SWAP</code>（明早 05:00 财报后看指引追右侧）；② <code>ANTHROPIC-USDT-SWAP</code>（周五尾盘纳指 100 被动基金 MOC 买入窗，回踩 <code>$126–$128</code> 缩量企稳再看）。
+    </p>
+  </div>
+
+  <!-- 24h-72h Nuclear Event Calendar -->
+  <div class="card">
+    <h2>💣 未来 48 小时核弹事件日历（北京时间 CST）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>时间（CST）</th><th>核心事件</th><th>预期 / 焦点</th><th>高敏感合约</th></tr></thead>
+        <tbody>
+          <tr><td><strong>今晚 20:00</strong></td><td>英国央行 (BoE) 利率决议</td><td>预期加息 25bp 至 4.25%（投票分歧胶着）</td><td><code>DXY / XAU / BTC</code></td></tr>
+          <tr><td><strong>今晚 21:00</strong></td><td>埃森哲 (ACN) Q1 财报</td><td>企业 AI 咨询开支风向标</td><td><code>US100 / ORCL</code></td></tr>
+          <tr><td><strong>今晚 21:15 / 21:45</strong></td><td><strong>欧洲央行 (ECB) 利率决议 + 拉加德发布会</strong></td><td>99% 计价加息至 2.75%，盯明年 3 月路径</td><td><code>US100 / XAU / BTC</code></td></tr>
+          <tr><td><strong>今晚 21:30</strong></td><td>美国初请失业金 &amp; 费城联储制造业</td><td>检验就业与滞胀信号</td><td><code>US100 / US10Y</code></td></tr>
+          <tr><td><strong>今晚 22:00</strong></td><td><strong>美国商务部长 Lutnick 参议院听证会</strong></td><td>对华芯片出口管制与许可质询</td><td><code>NVDA / AVGO / AMD / MU</code></td></tr>
+          <tr><td><strong>明早 05:00</strong></td><td><strong>美光 (MU) &amp; 耐克 (NKE) 盘后财报</strong></td><td>存储超级周期 + 拆股/营收指引大考</td><td><code>MU / SNDK / WDC / SKHYNIX</code></td></tr>
+          <tr><td><strong>周五 12/18 全天</strong></td><td><strong>日本央行 (BoJ) 决议 + 三巫日 + 纳指 100 调仓</strong></td><td>96.8% 计价加息至 1.50%；尾盘 ANT 买 / CRWV 卖</td><td><code>BTC / USDJPY / ANT / CRWV</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ATR Risk & Position Calculator -->
+  <div class="card">
+    <h2>🧮 V4 ATR 仓位与风控计算器（按最大亏损反推仓位）</h2>
+    <div class="calc-grid">
+      <div><label>账户总本金 (USDT)</label><input id="cEq" type="number" value="2000" oninput="calc()"></div>
+      <div><label>单笔最大允许亏损 (%)</label><input id="cRisk" type="number" value="2" step="0.5" oninput="calc()"></div>
+      <div><label>计划入场价 ($)</label><input id="cEnt" type="number" value="356.5" step="0.1" oninput="calc()"></div>
+      <div><label>ATR 止损价 ($)</label><input id="cSl" type="number" value="338.5" step="0.1" oninput="calc()"></div>
+      <div><label>逐仓杠杆 (x)</label><input id="cLev" type="number" value="3" min="1" max="5" oninput="calc()"></div>
+    </div>
+    <div class="calc-out" id="cOut"></div>
+  </div>
+
+  <footer>V4 机构风控框架 · 自动归档至 GitHub Pages · 严禁全仓与跨账户重复重仓 · 仅作研究参考不构成投资承诺</footer>
+</div>
+<script>
+function toggleTheme(){
+  const h=document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme')==='dark'?'light':'dark');
+}
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href).then(()=>alert('已复制本页链接'));
+}
+function calc(){
+  const eq=+document.getElementById('cEq').value||0;
+  const riskPct=+document.getElementById('cRisk').value||2;
+  const ent=+document.getElementById('cEnt').value||0;
+  const sl=+document.getElementById('cSl').value||0;
+  const lev=+document.getElementById('cLev').value||3;
+  const slPct=ent>0?Math.abs(ent-sl)/ent:0;
+  const maxLoss=eq*(riskPct/100);
+  const notional=slPct>0?maxLoss/slPct:0;
+  const margin=lev>0?notional/lev:0;
+  const mPct=eq>0?(margin/eq*100):0;
+  document.getElementById('cOut').innerHTML=
+    `止损宽度：<strong>${(slPct*100).toFixed(2)}%</strong> ｜ 最大亏损上限：<strong>$${maxLoss.toFixed(1)}</strong> ｜ 建议名义仓位：<strong>$${notional.toFixed(0)}</strong> ｜ 逐仓 ${lev}x 保证金：<strong>$${margin.toFixed(0)}</strong>（占总资金 <strong>${mPct.toFixed(1)}%</strong>）`;
+}
+calc();
+fetch('./reports.json').then(r=>r.json()).then(list=>{
+  const sel=document.getElementById('histSelect');
+  (list||[]).forEach(it=>{
+    const o=document.createElement('option');
+    o.value=it.file||(`${it.date}.html`);
+    o.textContent=`${it.date} · ${it.regime||''}`;
+    sel.appendChild(o);
+  });
+  sel.onchange=()=>{ if(sel.value) window.location.href='./'+sel.value; };
+}).catch(()=>{});
+</script>
+</body>
+</html>
